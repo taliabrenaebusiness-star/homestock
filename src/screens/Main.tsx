@@ -10,7 +10,7 @@ import { suggest } from '../lib/recipes';
 import { acknowledge, dueReminders, toIcs } from '../lib/reminders';
 import { deliver } from '../lib/backup';
 import { unlockSound } from '../lib/camera';
-import { Btn, Chip, DatePill, Empty, IconBtn, LocIcon, Photo, Seg, Stepper } from '../ui/kit';
+import { Btn, Chip, DatePill, Empty, IconBtn, LocIcon, Photo, Seg, Stepper, Verse } from '../ui/kit';
 import { celebrate, go, NO_FILTER, open, run, setFilter, toast, useUI, type InvFilter } from '../ui/store';
 import { toggleFavorite, useRecipes } from '../sheets/More';
 import type { GroceryItem, Lot, Product } from '../lib/types';
@@ -27,6 +27,7 @@ export function Home() {
   const nag = items.length >= 10 && Date.now() - settings.lastExport > 30 * 864e5;
   return <main className="page">
     <header className="top"><div><p className="muted">{new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</p><h1>{h < 5 ? 'Hello' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'}{settings.name && `, ${settings.name}`}</h1></div><div className="row"><IconBtn label="Insights" onClick={() => go('insights')}><ChartColumn size={21} /></IconBtn><IconBtn label="Settings" onClick={() => go('settings')}><Cog size={21} /></IconBtn></div></header>
+    <Verse />
     {tray.length > 0 && <button type="button" className="banner" onClick={() => scan('add')}><ScanBarcode size={20} /><span className="grow"><b>{plural(tray.length, 'scanned item')} waiting</b><small>Finish saving your haul</small></span><ChevronRight size={18} /></button>}
     <section className="quick"><button type="button" className="scanhero" onClick={() => scan('add')}><ScanBarcode size={34} strokeWidth={1.8} /><span><b>Scan groceries</b><small>One after another, save once</small></span></button>
       <button type="button" className="quickbtn" onClick={() => open({ t: 'quick' })}><Plus size={22} /><b>Quick add</b></button><button type="button" className="quickbtn" onClick={() => scan('use')}><PackageMinus size={22} /><b>Scan to use up</b></button></section>

@@ -2,7 +2,7 @@ import { Component, useEffect, useState, type ReactNode } from 'react';
 import { Check, CircleAlert, House, Leaf, Package, ScanBarcode, ShoppingCart, Soup } from 'lucide-react';
 import { DataProvider, useData } from './ui/data';
 import { close, dismiss, go, open, run, toast, useRoute, useUI } from './ui/store';
-import { Btn } from './ui/kit';
+import { Btn, Verse } from './ui/kit';
 import { Grocery, Home, Inventory, Meals, scan, UseFirst } from './screens/Main';
 import { Insights } from './screens/Insights';
 import { applyTheme, installed, SettingsPage } from './screens/Settings';
@@ -55,7 +55,7 @@ function Burst() { const n = useUI(u => u.burst); return n ? <div className="bur
 function Welcome() {
   const [name, setName] = useState(''), [busy, setBusy] = useState(false);
   const start = async (sample: boolean) => { setBusy(true); void navigator.storage?.persist?.(); await setSetting('name', name.trim()); if (sample) await run(addSample()); await setSetting('onboarded', true); if (!sample) open({ t: 'quick' }); };
-  return <main className="welcome"><span className="logo"><Leaf size={38} /></span><h1>Know what’s home.<br />Waste less.</h1><p>Scan groceries in seconds, use things in time, and let your shopping list write itself.</p>
+  return <main className="welcome"><span className="logo"><Leaf size={38} /></span><h1>Know what’s home.<br />Waste less.</h1><p>Scan groceries in seconds, use things in time, and let your shopping list write itself.</p><Verse />
     {!installed() && /iP(hone|ad|od)/.test(navigator.userAgent) && <p className="note">First, tap Share, then Add to Home Screen, and open Provision from there. The installed app keeps its own data.</p>}
     <label htmlFor="wname">What should we call you?</label><input id="wname" autoComplete="given-name" placeholder="Your first name" value={name} onChange={e => setName(e.target.value)} />
     <Btn v="main" className="wide big" disabled={busy} onClick={() => start(false)}>Start my inventory</Btn><Btn className="wide big" disabled={busy} onClick={() => start(true)}>Try it with sample items</Btn><small className="muted">No account. Everything stays on this device. You can erase samples in Settings.</small></main>;

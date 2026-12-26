@@ -29,6 +29,7 @@ export function Seg<T extends string>({ value, onChange, options, label }: { val
 }
 export const Toggle = ({ on, onChange, label, hint, disabled }: { on: boolean; onChange: (v: boolean) => void; label: string; hint?: string; disabled?: boolean }) =>
   <button type="button" className="toggle" role="switch" aria-checked={on} disabled={disabled} onClick={() => onChange(!on)}><span><b>{label}</b>{hint && <small>{hint}</small>}</span><i /></button>;
+export const Verse = () => <figure className="verse"><blockquote>“And my God will supply every need of yours according to his riches in glory in Christ Jesus.”</blockquote><figcaption>Philippians 4:19 (ESV)</figcaption></figure>;
 export const Empty = ({ icon, title, body, children }: { icon: ReactNode; title: string; body?: string; children?: ReactNode }) => <div className="empty"><span className="emptyicon">{icon}</span><h3>{title}</h3>{body && <p>{body}</p>}{children}</div>;
 
 export function DatePill({ lot }: { lot: Pick<Lot, 'expDate' | 'expKind'> }) {
