@@ -99,7 +99,7 @@ function TrayCard({ t, open: isOpen, toggle }: { t: TrayItem; open: boolean; tog
   return <div className="traycard enter">
     <div className="trayrow"><button type="button" className="rowmain" onClick={toggle} aria-expanded={isOpen}>
       {t.status === 'looking' ? <span className="photo"><LoaderCircle className="spin" size={22} /></span> : t.status === 'offline' && !t.name ? <span className="photo"><CloudOff size={22} /></span> : <Photo src={t.photo} category={t.category} />}
-      <span className="grow"><b>{t.name || (t.status === 'looking' ? 'Looking it up…' : t.status === 'offline' ? 'Couldn’t check online' : 'New to HomeStock')}</b>
+      <span className="grow"><b>{t.name || (t.status === 'looking' ? 'Looking it up…' : t.status === 'offline' ? 'Couldn’t check online' : 'New to Provision')}</b>
         <small>{t.name ? [t.brand, t.size, locName(t.locationId)].filter(Boolean).join(' · ') : t.barcode}</small>{t.expDate && <DatePill lot={t} />}</span></button>
       <Stepper small label={`quantity of ${t.name || 'item'}`} value={t.qty} min={1} onChange={qty => patch({ qty })} /></div>
     {t.status === 'offline' && !t.name && <Btn onClick={() => { patch({ status: 'looking' }); void resolve(t.id); }}>Try lookup again</Btn>}

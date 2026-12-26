@@ -27,9 +27,9 @@ export interface Parsed { data: Record<DataTable, Row[]>; settings: Partial<Sett
 /** Checks a backup completely before anything in the app is touched. */
 export function parseBackup(json: string): Parsed {
   let j: any;
-  try { j = JSON.parse(json); } catch { throw new Error('That file isn’t readable. Choose a HomeStock backup (.json).'); }
-  if (j?.app !== 'homestock' || typeof j.data !== 'object' || !j.data) throw new Error('That isn’t a HomeStock backup.');
-  if (j.format > 1) throw new Error('This backup is from a newer version of HomeStock. Update the app first.');
+  try { j = JSON.parse(json); } catch { throw new Error('That file isn’t readable. Choose a Provision backup (.json).'); }
+  if (j?.app !== 'homestock' || typeof j.data !== 'object' || !j.data) throw new Error('That isn’t a Provision backup.');
+  if (j.format > 1) throw new Error('This backup is from a newer version of Provision. Update the app first.');
   let skipped = 0;
   const data = Object.fromEntries(DATA_TABLES.map(t => [t, (Array.isArray(j.data[t]) ? j.data[t] : []).filter((r: any) => {
     const ok = r && isStr(r.id) && r.id && isNum(r.createdAt) && isNum(r.updatedAt) && CHECK[t](r); if (!ok) skipped++; return ok;

@@ -1,10 +1,10 @@
 export type CameraProblem = 'insecure' | 'denied' | 'none' | 'busy' | 'unknown';
 export const PROBLEM: Record<CameraProblem, { title: string; body: string }> = {
-  insecure: { title: 'The camera needs a secure address', body: 'Open HomeStock from its https:// web address, or from your Home Screen.' },
+  insecure: { title: 'The camera needs a secure address', body: 'Open Provision from its https:// web address, or from your Home Screen.' },
   denied: { title: 'Camera access is off', body: 'On iPhone, open Settings, then Apps, then Safari, then Camera, and choose Ask or Allow. Come back and tap Try again.' },
   none: { title: 'No camera found', body: 'You can still type the number or choose a photo.' },
   busy: { title: 'The camera is busy', body: 'Another app or call may be using it. Close that, then tap Try again.' },
-  unknown: { title: 'The camera didn’t start', body: 'Tap Try again. If it keeps happening, close HomeStock and reopen it.' }
+  unknown: { title: 'The camera didn’t start', body: 'Tap Try again. If it keeps happening, close Provision and reopen it.' }
 };
 const classify = (e: unknown): CameraProblem => {
   const n = (e as Error)?.name;

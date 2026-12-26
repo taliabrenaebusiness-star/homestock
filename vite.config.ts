@@ -13,7 +13,7 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['icons/*.png'],
       manifest: {
-        id: './', name: 'HomeStock', short_name: 'HomeStock',
+        id: './', name: 'Provision', short_name: 'Provision',
         description: 'Household inventory, use-first dates and groceries.',
         start_url: './', scope: './', display: 'standalone', orientation: 'portrait',
         background_color: '#FAF7F1', theme_color: '#FAF7F1',

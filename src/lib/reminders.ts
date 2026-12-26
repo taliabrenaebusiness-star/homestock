@@ -43,7 +43,7 @@ export async function notifyOnOpen() {
 }
 const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1').replace(/\r?\n/g, '\\n');
 const fold = (s: string) => { const enc = new TextEncoder(); let out = '', n = 0; for (const c of s) { const b = enc.encode(c).length; if (n + b > 73) { out += '\r\n '; n = 1; } out += c; n += b; } return out; };
-/** Calendar file whose alarms ring even when HomeStock is closed (9 am on each reminder day). */
+/** Calendar file whose alarms ring even when Provision is closed (9 am on each reminder day). */
 export function toIcs(lots: Lot[], products: Product[], remindDays: number[], now = new Date()): { text: string; count: number } {
   const by = new Map(products.map(p => [p.id, p])), stamp = now.toISOString().replace(/[-:]|\.\d+/g, '');
   const ev = lots.filter(l => l.expDate && daysUntil(l.expDate) >= 0 && by.has(l.productId)).map(l => {
@@ -53,5 +53,5 @@ export function toIcs(lots: Lot[], products: Product[], remindDays: number[], no
     return ['BEGIN:VEVENT', `UID:${l.id}@homestock`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${iso(end).replace(/-/g, '')}`,
       `SUMMARY:${esc(`Use first: ${p.name}`)}`, `DESCRIPTION:${esc(`${KIND_LABEL[l.expKind]} date. Quantity ${l.qty}. This is a reminder, not a food safety guarantee.`)}`, 'TRANSP:TRANSPARENT', ...alarms, 'END:VEVENT'];
   });
-  return { count: ev.length, text: ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//HomeStock//EN', 'CALSCALE:GREGORIAN', ...ev.flat(), 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n' };
+  return { count: ev.length, text: ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Provision//EN', 'CALSCALE:GREGORIAN', ...ev.flat(), 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n' };
 }

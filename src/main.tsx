@@ -12,5 +12,5 @@ const update = registerSW({ immediate: true, onNeedRefresh() {
 const root = createRoot(document.getElementById('root')!);
 seed().then(() => root.render(<Boundary><App /></Boundary>), e => {
   console.error(e);
-  root.render(<div className="empty full"><h3>HomeStock can’t save here</h3><p>This browser is blocking storage. Turn off Private Browsing, or free up space, then reopen.</p></div>);
+  root.render(<div className="empty full"><h3>Provision can’t save here</h3><p>This browser is blocking storage. Turn off Private Browsing, or free up space, then reopen.</p></div>);
 });

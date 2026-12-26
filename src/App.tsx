@@ -19,7 +19,7 @@ const PAGES: Record<string, () => ReactNode> = { home: Home, inventory: Inventor
 export class Boundary extends Component<{ children: ReactNode }, { bad: boolean }> {
   state = { bad: false };
   static getDerivedStateFromError() { return { bad: true }; }
-  render() { return this.state.bad ? <div className="empty full"><h3>Something went wrong</h3><p>Your inventory is safe on this device.</p><Btn v="main" onClick={() => location.reload()}>Reload HomeStock</Btn></div> : this.props.children; }
+  render() { return this.state.bad ? <div className="empty full"><h3>Something went wrong</h3><p>Your inventory is safe on this device.</p><Btn v="main" onClick={() => location.reload()}>Reload Provision</Btn></div> : this.props.children; }
 }
 export const App = () => <DataProvider><Shell /></DataProvider>;
 function Shell() {
@@ -56,7 +56,7 @@ function Welcome() {
   const [name, setName] = useState(''), [busy, setBusy] = useState(false);
   const start = async (sample: boolean) => { setBusy(true); void navigator.storage?.persist?.(); await setSetting('name', name.trim()); if (sample) await run(addSample()); await setSetting('onboarded', true); if (!sample) open({ t: 'quick' }); };
   return <main className="welcome"><span className="logo"><Leaf size={38} /></span><h1>Know what’s home.<br />Waste less.</h1><p>Scan groceries in seconds, use things in time, and let your shopping list write itself.</p>
-    {!installed() && /iP(hone|ad|od)/.test(navigator.userAgent) && <p className="note">First, tap Share, then Add to Home Screen, and open HomeStock from there. The installed app keeps its own data.</p>}
+    {!installed() && /iP(hone|ad|od)/.test(navigator.userAgent) && <p className="note">First, tap Share, then Add to Home Screen, and open Provision from there. The installed app keeps its own data.</p>}
     <label htmlFor="wname">What should we call you?</label><input id="wname" autoComplete="given-name" placeholder="Your first name" value={name} onChange={e => setName(e.target.value)} />
     <Btn v="main" className="wide big" disabled={busy} onClick={() => start(false)}>Start my inventory</Btn><Btn className="wide big" disabled={busy} onClick={() => start(true)}>Try it with sample items</Btn><small className="muted">No account. Everything stays on this device. You can erase samples in Settings.</small></main>;
 }
