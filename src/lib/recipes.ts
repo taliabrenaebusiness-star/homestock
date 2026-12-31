@@ -101,13 +101,15 @@ const KINDS: Record<string, string> = {
 // "Chicken" should not be satisfied by chicken broth, nor "butter" by peanut butter.
 const CHANGERS = new Set('mac roni oatmeal ham tortilla bun sour ice crumb broth stock soup chip cracker cookie candy chocolate sauce juice powder noodle bar ramen cereal cake peanut almond coconut flavor flavored seasoning vinegar spray coffee tea pizza dressing jam jelly ketchup paste filling nugget salad cream creamer pepper pie corn bread'.split(' '));
 const NOT_FOOD = new Set(['Baby', 'Cleaning', 'Household', 'Personal Care', 'Pet']);
-export function matches(ing: string, p: Pick<Product, 'name' | 'category'>) {
+export function matches(ing: string, p: Pick<Product, 'name' | 'category'> & { brand?: string }) {
   if (NOT_FOOD.has(p.category)) return false;
-  const want = words(ing), have = words(p.name), key = want.join(' ');
+  const want = words(ing), have = words(p.name).map((w, _, a) => (w === 'macaroni' && a.includes('cheese') ? 'mac' : w)), key = want.join(' ');
+  if (/rice.?a.?roni/i.test(p.brand ?? '')) have.push('rice', 'roni'); // boxes often leave the brand out of the name
   if (key === 'bean' && have.includes('green')) return false; // green beans are a vegetable here
   const alts = (KINDS[key] ?? '').split(' ').filter(Boolean);
   const direct = want.length > 0 && want.every(w => have.includes(w)), viaKind = alts.some(a => have.includes(a));
   if (!direct && !viaKind) return false;
+  if (['mac cheese', 'rice roni', 'biscuit'].includes(key)) return true; // "flavored", "butter" and similar don't change these
   if (key === 'tortilla') return true; // corn tortillas, flour tortillas
   return !have.some(w => CHANGERS.has(w) && !want.includes(w) && !alts.includes(w));
 }
