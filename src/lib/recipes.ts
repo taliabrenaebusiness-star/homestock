@@ -80,7 +80,18 @@ export const BUILT_IN: Recipe[] = [
   r('waffles', 'Waffles and berries', 15, 'waffles, berries, syrup?, yogurt?', 'Toast the waffles.|Top with berries and syrup.'),
   r('overnightoats', 'Overnight oats', 5, 'oats, milk, yogurt?, berries?, honey?', 'Stir equal parts oats and milk with a spoon of yogurt.|Refrigerate overnight and top with fruit.'),
   r('applesnack', 'Apple peanut butter plate', 5, 'apple, peanut butter, granola?', 'Slice the apple.|Serve with peanut butter and a sprinkle of granola.'),
-  r('snackboard', 'Snack board dinner', 10, 'cheese, crackers, grapes?, ham?, carrot?, cucumber?, hummus?', 'Arrange everything on a board.|Let everyone help themselves.')
+  r('snackboard', 'Snack board dinner', 10, 'cheese, crackers, grapes?, ham?, carrot?, cucumber?, hummus?', 'Arrange everything on a board.|Let everyone help themselves.'),
+  r('turkeytacos', 'Turkey tacos', 20, 'ground turkey, tortillas, cheese, corn?, salsa?, lettuce?', 'Brown the turkey until it reaches 165°F / 74°C.|Season with salt and any taco spices you have, then stir in drained corn.|Fill warm tortillas and top with cheese.'),
+  r('turkeymac', 'Turkey mac and cheese skillet', 25, 'ground turkey, mac and cheese, green beans?, corn?, cheese?', 'Brown the turkey until it reaches 165°F / 74°C.|Make the mac and cheese as the box says.|Stir in the turkey and drained vegetables, then top with extra cheese.'),
+  r('hammac', 'Ham and green bean mac', 20, 'ham, mac and cheese, green beans?, parmesan?', 'Make the mac and cheese as the box says.|Warm chopped ham and drained green beans in a pan.|Stir together and finish with parmesan.'),
+  r('turkeyrice', 'Cheesy turkey and rice skillet', 35, 'ground turkey, rice, cheese, corn?, green beans?', 'Brown the turkey until it reaches 165°F / 74°C.|Add 1 cup rice and 2 cups water or broth, then cover and simmer for 18 to 20 minutes.|Stir in drained vegetables and melt the cheese on top.'),
+  r('turkeyroni', 'Loaded turkey Rice-A-Roni', 30, 'rice a roni, ground turkey, green beans?, corn?', 'Brown the turkey until it reaches 165°F / 74°C, then set aside.|Make the Rice-A-Roni as the box says.|Stir in the turkey and drained vegetables.'),
+  r('turkeypotpie', 'Turkey biscuit pot pie', 45, 'ground turkey, biscuits, cream, green beans?, corn?, onion?', 'Heat the oven to the temperature on the biscuit bag.|Brown the turkey until it reaches 165°F / 74°C, then stir in the cream and drained vegetables and simmer until thick.|Put in a baking dish, top with biscuits and bake until they are golden and cooked through.'),
+  r('biscuitsgravy', 'Biscuits and turkey gravy', 30, 'biscuits, ground turkey, cream, flour?, butter?', 'Bake the biscuits as the bag says.|Brown the turkey until it reaches 165°F / 74°C, with plenty of pepper.|Add cream and a splash of water, simmer until thick and spoon over the biscuits.'),
+  r('hambiscuits', 'Ham and cheddar biscuits', 25, 'biscuits, ham, cheese, honey?', 'Bake the biscuits as the bag says.|Split and fill with ham and cheese.|Return to the oven for 2 minutes to melt.'),
+  r('hamquesadilla', 'Ham and cheese quesadillas', 10, 'ham, cheese, tortillas', 'Fill tortillas with ham and cheese.|Fold and toast in a dry pan until crisp on both sides.'),
+  r('cornchowder', 'Ham and corn chowder', 30, 'corn, ham, cream, potatoes?, onion?, broth?, cheese?', 'Simmer potatoes and onion in broth or water until soft, if using.|Add corn, chopped ham and cream.|Heat gently for 10 minutes and top with cheese.'),
+  r('parmrice', 'Creamy parmesan rice', 25, 'rice, cream, parmesan, butter?, garlic?', 'Cook the rice.|Stir in a splash of cream and plenty of parmesan over low heat.|Season with pepper.')
 ];
 const KINDS: Record<string, string> = {
   pasta: 'spaghetti penne macaroni linguine fusilli rotini fettuccine rigatoni farfalle ziti', cheese: 'cheddar mozzarella parmesan colby gouda swiss provolone',
@@ -88,7 +99,7 @@ const KINDS: Record<string, string> = {
   chickpea: 'garbanzo', fish: 'cod tilapia halibut haddock mahi catfish pollock', noodle: 'spaghetti linguine', bun: 'brioche', roll: 'slider bun', steak: 'sirloin ribeye', 'bbq sauce': 'barbecue', pork: 'porkchop', lentil: 'dal', yogurt: 'yoghurt', tortilla: 'wrap', bread: 'sourdough baguette', beef: 'hamburger', mayonnaise: 'mayo', spinach: 'kale', 'pasta sauce': 'marinara', tomato: 'passata', granola: 'muesli'
 };
 // "Chicken" should not be satisfied by chicken broth, nor "butter" by peanut butter.
-const CHANGERS = new Set('bun sour ice crumb broth stock soup chip cracker cookie candy chocolate sauce juice powder noodle bar ramen cereal cake peanut almond coconut flavor flavored seasoning vinegar spray coffee tea pizza dressing jam jelly ketchup paste filling nugget salad cream creamer pepper pie corn bread'.split(' '));
+const CHANGERS = new Set('mac roni oatmeal ham tortilla bun sour ice crumb broth stock soup chip cracker cookie candy chocolate sauce juice powder noodle bar ramen cereal cake peanut almond coconut flavor flavored seasoning vinegar spray coffee tea pizza dressing jam jelly ketchup paste filling nugget salad cream creamer pepper pie corn bread'.split(' '));
 const NOT_FOOD = new Set(['Baby', 'Cleaning', 'Household', 'Personal Care', 'Pet']);
 export function matches(ing: string, p: Pick<Product, 'name' | 'category'>) {
   if (NOT_FOOD.has(p.category)) return false;
@@ -97,6 +108,7 @@ export function matches(ing: string, p: Pick<Product, 'name' | 'category'>) {
   const alts = (KINDS[key] ?? '').split(' ').filter(Boolean);
   const direct = want.length > 0 && want.every(w => have.includes(w)), viaKind = alts.some(a => have.includes(a));
   if (!direct && !viaKind) return false;
+  if (key === 'tortilla') return true; // corn tortillas, flour tortillas
   return !have.some(w => CHANGERS.has(w) && !want.includes(w) && !alts.includes(w));
 }
 export interface Idea { recipe: Recipe; have: { ing: Ingredient; product: Product; days: number | null }[]; missing: Ingredient[]; score: number; soon: Product[] }

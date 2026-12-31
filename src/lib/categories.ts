@@ -1,6 +1,10 @@
 export const CATEGORIES = ['Produce', 'Dairy & Eggs', 'Meat & Seafood', 'Bakery', 'Frozen', 'Prepared', 'Breakfast', 'Pantry', 'Canned Goods', 'Condiments', 'Snacks', 'Beverages', 'Baby', 'Cleaning', 'Household', 'Personal Care', 'Pet', 'Other'] as const;
 /** First match wins, so specific groups come before broad ones. */
 const RULES: [string, RegExp][] = [
+  ['Canned Goods', /\b(canned|cans? of)\b/],
+  ['Meat & Seafood', /\bham\b/],
+  ['Pantry', /\brice a roni\b/],
+  ['Breakfast', /\b(fruit|froot) loops\b/],
   ['Frozen', /\bfrozen\b/],
   ['Pantry', /\bmac(aroni)? ?(&|and|n) ?cheese\b/],
   ['Produce', /\b(bell peppers?|baby (spinach|carrots?|kale|greens|arugula|potato(es)?|corn)|green beans|sweet potato(es)?)\b/],
