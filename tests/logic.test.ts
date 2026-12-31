@@ -129,5 +129,12 @@ describe('inventory', () => {
     const m = (i: string, n: string) => matches(i, { name: n, category: 'Pantry' });
     expect([m('chicken', 'Chicken broth'), m('butter', 'Peanut butter'), m('milk', 'Milk chocolate'), m('pasta', 'Barilla Penne'), m('peanut butter', 'Creamy peanut butter'), m('tomato', 'Tomatoes')]).toEqual([false, false, false, true, true, true]);
   });
+  it('has well-formed recipes and matches common grocery names', () => {
+    expect(new Set(BUILT_IN.map(r => r.id)).size).toBe(BUILT_IN.length); expect(new Set(BUILT_IN.map(r => r.name)).size).toBe(BUILT_IN.length);
+    expect(BUILT_IN.every(r => r.steps.length && r.steps.every(Boolean) && r.ingredients.some(i => !i.optional))).toBe(true);
+    const m = (i: string, n: string) => matches(i, { name: n, category: 'Pantry' });
+    for (const [i, n] of [['ground turkey', 'Ground Turkey 93% Lean'], ['fish', 'Tilapia fillets'], ['buns', 'Hamburger Buns'], ['bbq sauce', 'Sweet Baby Ray’s Barbecue Sauce'], ['sour cream', 'Sour Cream'], ['pasta sauce', 'Marinara Sauce'], ['steak', 'Ribeye steak'], ['rolls', 'Hawaiian rolls'], ['crackers', 'Ritz Crackers'], ['noodles', 'Egg noodles'], ['pork', 'Pork chops'], ['sweet potato', 'Sweet Potatoes'], ['waffles', 'Frozen waffles'], ['bell pepper', 'Red bell peppers'], ['black beans', 'Black Beans']]) expect([i, n, m(i, n)]).toEqual([i, n, true]);
+    for (const [i, n] of [['cream', 'Vanilla ice cream'], ['cream', 'Sour cream'], ['bread', 'Bread crumbs'], ['beans', 'Green beans'], ['fish', 'Goldfish crackers'], ['beef', 'Hamburger buns'], ['bread', 'Hot dog buns']]) expect([i, n, m(i, n)]).toEqual([i, n, false]);
+  });
   it('buckets dates', () => { expect([-1, 0, 1, 3, 4, 7, 8, 30, 31].map(n => bucketOf(addDays(today(), n)))).toEqual(['past', 'today', 'd3', 'd3', 'd7', 'd7', 'd30', 'd30', 'later']); expect(daysUntil('2027-03-15', '2027-03-13')).toBe(2); });
 });
